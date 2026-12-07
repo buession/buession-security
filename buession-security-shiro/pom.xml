@@ -153,7 +153,7 @@
 				<configuration>
 					<archive>
 						<manifestEntries>
-							<Automatic-Module-Name>com.buession.web</Automatic-Module-Name>
+							<Automatic-Module-Name>com.buession.security.shiro</Automatic-Module-Name>
 						</manifestEntries>
 					</archive>
 				</configuration>

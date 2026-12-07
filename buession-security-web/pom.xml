@@ -158,7 +158,7 @@
 				<configuration>
 					<archive>
 						<manifestEntries>
-							<Automatic-Module-Name>com.buession.web</Automatic-Module-Name>
+							<Automatic-Module-Name>com.buession.security.web</Automatic-Module-Name>
 						</manifestEntries>
 					</archive>
 				</configuration>

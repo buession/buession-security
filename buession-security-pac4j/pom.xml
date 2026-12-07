@@ -163,7 +163,7 @@
 				<configuration>
 					<archive>
 						<manifestEntries>
-							<Automatic-Module-Name>com.buession.web</Automatic-Module-Name>
+							<Automatic-Module-Name>com.buession.security.pac4j</Automatic-Module-Name>
 						</manifestEntries>
 					</archive>
 				</configuration>
