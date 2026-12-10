@@ -9,6 +9,11 @@
 - [依赖库版本升级和安全漏洞修复](https://github.com/buession/buession-parent/releases/tag/v5.0.2)
 - [buji-pac4j](https://github.com/bujiio/buji-pac4j) 版本升级至 9.1.2
 
+
+### 🐞 Bug 修复
+
+- 修复 DESCrypto algorithm 设置为了 Algorithm.AES 的 BUG
+
 ---
 
 
