@@ -88,7 +88,7 @@ public abstract class AbstractSessionDAO extends org.apache.shiro.session.mgt.ei
 	 */
 	private long sessionInMemoryTimeout = DEFAULT_SESSION_IN_MEMORY_TIMEOUT;
 
-	private transient MemorySessionDAO memorySessionDao;
+	private volatile MemorySessionDAO memorySessionDao;
 
 	private final static Logger logger = LoggerFactory.getLogger(AbstractSessionDAO.class);
 

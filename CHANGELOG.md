@@ -17,12 +17,14 @@
 - 修复 Reactive HSTS maxAge 单位错误 BUG
 - 修复 ProfileUtils.toMap avatar 字段赋值错误
 - 修复 ViewSupport.isNotAuthenticated() 错误判断
+- 修复密码生成器实现中，若生成器作为单例，多线程并发会互相覆盖 Crypto 的 salt 的 BUG
 
 
 ### ⏪ 优化
 
 - 优化极验行为验证码 V3 二次验证判断严谨性
 - 优化 AbstractSessionDAO 中 memorySessionDao 为非静态共享实例
+- 优化 DiscuzCrypto 中 new Base64Crypto() 和 new MD5Crypto() 使用透传 charset
 
 ---
 

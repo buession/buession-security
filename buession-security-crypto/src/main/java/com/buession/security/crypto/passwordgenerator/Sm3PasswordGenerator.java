@@ -24,6 +24,7 @@
  */
 package com.buession.security.crypto.passwordgenerator;
 
+import com.buession.security.crypto.Crypto;
 import com.buession.security.crypto.Sm3Crypto;
 
 /**
@@ -38,7 +39,12 @@ public class Sm3PasswordGenerator extends AbstractPasswordGenerator {
 	 * 构造函数
 	 */
 	public Sm3PasswordGenerator() {
-		super(new Sm3Crypto());
+		super();
+	}
+
+	@Override
+	protected Crypto getCrypto() {
+		return new Sm3Crypto();
 	}
 
 }

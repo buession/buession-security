@@ -19,11 +19,12 @@
  * +-------------------------------------------------------------------------------------------------------+
  * | License: http://www.apache.org/licenses/LICENSE-2.0.txt 										       |
  * | Author: Yong.Teng <webmaster@buession.com> 													       |
- * | Copyright @ 2013-2023 Buession.com Inc.														       |
+ * | Copyright @ 2013-2026 Buession.com Inc.														       |
  * +-------------------------------------------------------------------------------------------------------+
  */
 package com.buession.security.crypto.passwordgenerator;
 
+import com.buession.security.crypto.Crypto;
 import com.buession.security.crypto.Sha384Crypto;
 
 /**
@@ -38,7 +39,12 @@ public class Sha384PasswordGenerator extends AbstractPasswordGenerator {
 	 * 构造函数
 	 */
 	public Sha384PasswordGenerator() {
-		super(new Sha384Crypto());
+		super();
+	}
+
+	@Override
+	protected Crypto getCrypto() {
+		return new Sha384Crypto();
 	}
 
 }
