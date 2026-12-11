@@ -19,7 +19,7 @@
  * +-------------------------------------------------------------------------------------------------------+
  * | License: http://www.apache.org/licenses/LICENSE-2.0.txt 										       |
  * | Author: Yong.Teng <webmaster@buession.com> 													       |
- * | Copyright @ 2013-2023 Buession.com Inc.														       |
+ * | Copyright @ 2013-2026 Buession.com Inc.														       |
  * +-------------------------------------------------------------------------------------------------------+
  */
 package com.buession.security.crypto;
@@ -95,7 +95,7 @@ public final class Sm3Crypto extends AbstractCrypto implements HashCrypto {
 		Assert.isNull(object, "Mcrypt encrypt object could not be null");
 
 		SM3Digest sm3Digest = new SM3Digest();
-		byte[] salt = ObjectUtils.toBytes(getSalt(), getCharset());
+		byte[] salt = ObjectUtils.toBytes(getRealSalt(), getCharset());
 		byte[] in = ObjectUtils.toBytes(object, getCharset());
 
 		byte[] data = new byte[salt.length + in.length];

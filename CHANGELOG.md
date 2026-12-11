@@ -13,6 +13,7 @@
 ### 🐞 Bug 修复
 
 - 修复 DESCrypto algorithm 设置为了 Algorithm.AES 的 BUG
+- 修复 Sm3Crypto salt 为 null 时，空指针异常
 
 
 ### ⏪ 优化
