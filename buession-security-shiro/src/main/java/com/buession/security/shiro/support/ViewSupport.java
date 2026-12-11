@@ -131,6 +131,9 @@ public interface ViewSupport {
 		}
 
 		Object principal = subject.getPrincipal();
+		if(principal == null){
+			return null;
+		}
 
 		try{
 			BeanInfo bi = Introspector.getBeanInfo(principal.getClass());

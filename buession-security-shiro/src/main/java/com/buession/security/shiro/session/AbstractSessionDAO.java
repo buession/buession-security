@@ -19,7 +19,7 @@
  * +-------------------------------------------------------------------------------------------------------+
  * | License: http://www.apache.org/licenses/LICENSE-2.0.txt 										       |
  * | Author: Yong.Teng <webmaster@buession.com> 													       |
- * | Copyright @ 2013-2024 Buession.com Inc.														       |
+ * | Copyright @ 2013-2026 Buession.com Inc.														       |
  * +-------------------------------------------------------------------------------------------------------+
  */
 package com.buession.security.shiro.session;
@@ -88,7 +88,7 @@ public abstract class AbstractSessionDAO extends org.apache.shiro.session.mgt.ei
 	 */
 	private long sessionInMemoryTimeout = DEFAULT_SESSION_IN_MEMORY_TIMEOUT;
 
-	private static MemorySessionDAO memorySessionDao;
+	private transient MemorySessionDAO memorySessionDao;
 
 	private final static Logger logger = LoggerFactory.getLogger(AbstractSessionDAO.class);
 
@@ -321,7 +321,11 @@ public abstract class AbstractSessionDAO extends org.apache.shiro.session.mgt.ei
 
 	private MemorySessionDAO getMemorySessionDAO() {
 		if(memorySessionDao == null){
-			memorySessionDao = new MemorySessionDAO(sessionInMemoryTimeout);
+			synchronized(this){
+				if(memorySessionDao == null){
+					memorySessionDao = new MemorySessionDAO(sessionInMemoryTimeout);
+				}
+			}
 		}
 
 		return memorySessionDao;

@@ -22,6 +22,7 @@
 ### ⏪ 优化
 
 - 优化极验行为验证码 V3 二次验证判断严谨性
+- 优化 AbstractSessionDAO 中 memorySessionDao 为非静态共享实例
 
 ---
 
