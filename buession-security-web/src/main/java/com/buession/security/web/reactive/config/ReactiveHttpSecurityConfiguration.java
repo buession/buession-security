@@ -96,7 +96,7 @@ public class ReactiveHttpSecurityConfiguration extends AbstractHttpSecurityConfi
 	 *        {@link ServerHttpSecurity} 实例
 	 */
 	public ReactiveHttpSecurityConfiguration(final Configurer configurer,
-	                                         final ServerHttpSecurity httpSecurity) {
+											 final ServerHttpSecurity httpSecurity) {
 		super(configurer);
 		apply(httpSecurity);
 		this.httpSecurity = httpSecurity;
@@ -108,7 +108,7 @@ public class ReactiveHttpSecurityConfiguration extends AbstractHttpSecurityConfi
 
 	@Override
 	protected ServerHttpSecurity authorizeExchange(final ServerHttpSecurity httpSecurity,
-	                                               final AuthorizeExchange config) {
+												   final AuthorizeExchange config) {
 		return httpSecurity.authorizeExchange((authorizeExchangeSpec)->{
 			if(config.isEnabled()){
 				String[] antPatterns = Validate.isEmpty(config.getPaths()) ? new String[]{"/**"} : config.getPaths()
@@ -146,7 +146,7 @@ public class ReactiveHttpSecurityConfiguration extends AbstractHttpSecurityConfi
 
 	@Override
 	protected ServerHttpSecurity contentSecurityPolicy(final ServerHttpSecurity httpSecurity,
-	                                                   final ContentSecurityPolicy config) {
+													   final ContentSecurityPolicy config) {
 		return httpSecurity.headers((headerSpec)->{
 			if(config.isEnabled()){
 				if(config.getPolicyDirectives() != null){
@@ -297,7 +297,7 @@ public class ReactiveHttpSecurityConfiguration extends AbstractHttpSecurityConfi
 		return httpSecurity.headers((headerSpec)->{
 			headerSpec.hsts((hstsSpec)->{
 				if(config.isEnabled()){
-					propertyMapper.from(config::getMaxAge).as(Duration::ofMillis).to(hstsSpec::maxAge);
+					propertyMapper.from(config::getMaxAge).as(Duration::ofSeconds).to(hstsSpec::maxAge);
 					propertyMapper.from(config::getIncludeSubDomains).to(hstsSpec::includeSubdomains);
 					propertyMapper.from(config::getPreload).to(hstsSpec::preload);
 				}else{
@@ -329,7 +329,7 @@ public class ReactiveHttpSecurityConfiguration extends AbstractHttpSecurityConfi
 
 	@Override
 	protected ServerHttpSecurity permissionsPolicy(final ServerHttpSecurity httpSecurity,
-	                                               final PermissionsPolicy config) {
+												   final PermissionsPolicy config) {
 		return httpSecurity.headers((headerSpec)->{
 			if(config.isEnabled()){
 				if(config.getPolicy() != null){
