@@ -16,6 +16,7 @@
 - 修复 Sm3Crypto salt 为 null 时，空指针异常
 - 修复 Reactive HSTS maxAge 单位错误 BUG
 - 修复 ProfileUtils.toMap avatar 字段赋值错误
+- 修复 ViewSupport.isNotAuthenticated() 错误判断
 
 
 ### ⏪ 优化

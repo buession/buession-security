@@ -70,7 +70,7 @@ public interface ViewSupport {
 	 */
 	default boolean isNotAuthenticated() {
 		Subject subject = SecurityUtils.getSubject();
-		return subject != null && subject.isAuthenticated();
+		return subject == null || subject.isAuthenticated() == false;
 	}
 
 	/**
