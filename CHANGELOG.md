@@ -14,6 +14,11 @@
 
 - 修复 DESCrypto algorithm 设置为了 Algorithm.AES 的 BUG
 
+
+### ⏪ 优化
+
+- 优化极验行为验证码 V3 二次验证判断严谨性
+
 ---
 
 

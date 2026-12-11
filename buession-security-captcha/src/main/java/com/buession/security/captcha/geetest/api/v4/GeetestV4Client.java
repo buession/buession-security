@@ -19,7 +19,7 @@
  * +-------------------------------------------------------------------------------------------------------+
  * | License: http://www.apache.org/licenses/LICENSE-2.0.txt 										       |
  * | Author: Yong.Teng <webmaster@buession.com> 													       |
- * | Copyright @ 2013-2024 Buession.com Inc.														       |
+ * | Copyright @ 2013-2026 Buession.com Inc.														       |
  * +-------------------------------------------------------------------------------------------------------+
  */
 package com.buession.security.captcha.geetest.api.v4;
@@ -55,8 +55,6 @@ import java.util.Map;
 public final class GeetestV4Client extends AbstractGeetestClient {
 
 	private final static String VALIDATE_URL = "https://gcaptcha4.geetest.com/validate";
-
-	private final static Logger logger = LoggerFactory.getLogger(GeetestV4Client.class);
 
 	/**
 	 * 构造函数
@@ -123,18 +121,20 @@ public final class GeetestV4Client extends AbstractGeetestClient {
 				logger.info("二次验证 response: {}", response);
 			}
 
-			GeetestV4ValidateResponse resp = parseObject(response.getBody(), GeetestV4ValidateResponse.class);
+			if(response.isSuccessful()){
+				GeetestV4ValidateResponse resp = parseObject(response.getBody(), GeetestV4ValidateResponse.class);
 
-			if("success".equals(resp.getResult())){
-				return Status.SUCCESS;
+				if("success".equals(resp.getResult())){
+					return Status.SUCCESS;
+				}else{
+					logger.error("二次验证失败: {}", resp);
+					throw new CaptchaValidateFailureException(resp.getCode(), resp.getMsg(), resp.getReason());
+				}
 			}else{
-				logger.error("二次验证失败: {}", resp);
-				throw new CaptchaValidateFailureException(resp.getCode(), resp.getMsg(), resp.getReason());
+				logger.error("二次验证失败: HTTP Code {}", response.getStatusCode());
+				throw new CaptchaValidateFailureException(null, response.getStatusText());
 			}
-		}catch(RequestException e){
-			logger.error("二次验证失败: {}", e.getMessage());
-			throw new CaptchaException(e.getMessage());
-		}catch(IOException e){
+		}catch(RequestException | IOException e){
 			logger.error("二次验证失败: {}", e.getMessage());
 			throw new CaptchaException(e.getMessage());
 		}finally{
