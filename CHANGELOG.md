@@ -2,7 +2,7 @@
 ===========================
 
 
-## [5.0.2](https://github.com/buession/buession-security/releases/tag/v5.0.2) (2026-12-xx)
+## [5.0.2](https://github.com/buession/buession-security/releases/tag/v5.0.2) (2026-12-29)
 
 ### 🔨依赖升级
 
