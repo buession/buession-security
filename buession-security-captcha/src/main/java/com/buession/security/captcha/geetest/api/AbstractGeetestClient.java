@@ -28,6 +28,8 @@ import com.buession.core.utils.VersionUtils;
 import com.buession.httpclient.HttpClient;
 import com.buession.security.captcha.AbstractCaptchaClient;
 import com.buession.security.captcha.geetest.GeetestClient;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * 极验行为验证 API Client 抽象类
@@ -48,6 +50,8 @@ public abstract class AbstractGeetestClient extends AbstractCaptchaClient implem
 	protected final String secretKey;
 
 	protected String sdkName = null;
+
+	protected final Logger logger = LoggerFactory.getLogger(getClass());
 
 	/**
 	 * 构造函数

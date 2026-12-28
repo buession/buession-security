@@ -70,7 +70,7 @@ public interface ViewSupport {
 	 */
 	default boolean isNotAuthenticated() {
 		Subject subject = SecurityUtils.getSubject();
-		return subject != null && subject.isAuthenticated();
+		return subject == null || subject.isAuthenticated() == false;
 	}
 
 	/**
@@ -131,6 +131,9 @@ public interface ViewSupport {
 		}
 
 		Object principal = subject.getPrincipal();
+		if(principal == null){
+			return null;
+		}
 
 		try{
 			BeanInfo bi = Introspector.getBeanInfo(principal.getClass());

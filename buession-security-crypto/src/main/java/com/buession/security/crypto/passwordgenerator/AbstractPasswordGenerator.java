@@ -19,7 +19,7 @@
  * +-------------------------------------------------------------------------------------------------------+
  * | License: http://www.apache.org/licenses/LICENSE-2.0.txt 										       |
  * | Author: Yong.Teng <webmaster@buession.com> 													       |
- * | Copyright @ 2013-2023 Buession.com Inc.														       |
+ * | Copyright @ 2013-2026 Buession.com Inc.														       |
  * +-------------------------------------------------------------------------------------------------------+
  */
 package com.buession.security.crypto.passwordgenerator;
@@ -27,7 +27,7 @@ package com.buession.security.crypto.passwordgenerator;
 import com.buession.core.utils.Assert;
 import com.buession.security.crypto.Crypto;
 
-import java.util.Random;
+import java.security.SecureRandom;
 
 /**
  * 密码生成器抽象类
@@ -48,7 +48,11 @@ public abstract class AbstractPasswordGenerator implements PasswordGenerator {
 			'<', '>', '?', ',', '.', '/'
 	};
 
-	private final Crypto crypto;
+	/**
+	 * 构造函数*
+	 */
+	public AbstractPasswordGenerator() {
+	}
 
 	/**
 	 * 构造函数
@@ -57,8 +61,6 @@ public abstract class AbstractPasswordGenerator implements PasswordGenerator {
 	 *        {@link Crypto}
 	 */
 	public AbstractPasswordGenerator(final Crypto crypto) {
-		Assert.isNull(crypto, "Crypto cloud not be null.");
-		this.crypto = crypto;
 	}
 
 	/**
@@ -74,7 +76,7 @@ public abstract class AbstractPasswordGenerator implements PasswordGenerator {
 		Assert.isZeroNegative(length, "Password length cloud less than or equal to 0.");
 
 		StringBuilder sb = new StringBuilder(length);
-		Random random = new Random();
+		SecureRandom random = new SecureRandom();
 
 		for(int i = 0; i < length; i++){
 			int j = random.nextInt(CHARS.length);
@@ -86,6 +88,7 @@ public abstract class AbstractPasswordGenerator implements PasswordGenerator {
 
 	@Override
 	public String digestEncoded(final String password, final String salt) {
+		Crypto crypto = getCrypto();
 		crypto.setSalt(salt);
 		return crypto.encrypt(password);
 	}
@@ -104,5 +107,7 @@ public abstract class AbstractPasswordGenerator implements PasswordGenerator {
 	public byte[] digestEncoded(final byte[] password, final byte[] salt) {
 		return digestEncoded(new String(password), new String(salt)).getBytes();
 	}
+
+	protected abstract Crypto getCrypto();
 
 }

@@ -21,7 +21,7 @@
  * +------------------------------------------------------------------------------------------------+
  * | License: http://www.apache.org/licenses/LICENSE-2.0.txt 										|
  * | Author: Yong.Teng <webmaster@buession.com> 													|
- * | Copyright @ 2013-2023 Buession.com Inc.														|
+ * | Copyright @ 2013-2026 Buession.com Inc.														|
  * +------------------------------------------------------------------------------------------------+
  */
 package com.buession.security.crypto;
@@ -62,7 +62,7 @@ public final class DESCrypto extends AbstractCrypto {
 	 * 构造函数
 	 */
 	public DESCrypto() {
-		super(Algorithm.AES);
+		super(Algorithm.DES);
 	}
 
 	/**
@@ -72,7 +72,7 @@ public final class DESCrypto extends AbstractCrypto {
 	 * 		加密密钥
 	 */
 	public DESCrypto(final String salt) {
-		super(Algorithm.AES, salt);
+		super(Algorithm.DES, salt);
 	}
 
 	/**
@@ -82,7 +82,7 @@ public final class DESCrypto extends AbstractCrypto {
 	 * 		字符编码
 	 */
 	public DESCrypto(final Charset charset) {
-		super(Algorithm.AES, charset);
+		super(Algorithm.DES, charset);
 	}
 
 	/**
@@ -94,7 +94,7 @@ public final class DESCrypto extends AbstractCrypto {
 	 * 		加密密钥
 	 */
 	public DESCrypto(final String characterEncoding, final String salt) {
-		super(Algorithm.AES, characterEncoding, salt);
+		super(Algorithm.DES, characterEncoding, salt);
 	}
 
 	/**
@@ -106,7 +106,7 @@ public final class DESCrypto extends AbstractCrypto {
 	 * 		加密密钥
 	 */
 	public DESCrypto(final Charset charset, final String salt) {
-		super(Algorithm.AES, charset, salt);
+		super(Algorithm.DES, charset, salt);
 	}
 
 	/**
