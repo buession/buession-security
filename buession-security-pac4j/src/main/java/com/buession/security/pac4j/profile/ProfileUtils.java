@@ -73,7 +73,7 @@ public class ProfileUtils {
 		attributes.put("displayName", profile.getDisplayName());
 		attributes.put("username", profile.getUsername());
 		attributes.put("gender", profile.getGender());
-		attributes.put("avatar", profile.getGender());
+		attributes.put("avatar", profile.getPictureUrl());
 		attributes.put("profileUrl", profile.getProfileUrl());
 		attributes.put("location", profile.getLocation());
 		attributes.put("linkedId", profile.getLinkedId());

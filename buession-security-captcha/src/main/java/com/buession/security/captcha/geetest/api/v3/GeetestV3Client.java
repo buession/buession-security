@@ -19,7 +19,7 @@
  * +-------------------------------------------------------------------------------------------------------+
  * | License: http://www.apache.org/licenses/LICENSE-2.0.txt 										       |
  * | Author: Yong.Teng <webmaster@buession.com> 													       |
- * | Copyright @ 2013-2024 Buession.com Inc.														       |
+ * | Copyright @ 2013-2026 Buession.com Inc.														       |
  * +-------------------------------------------------------------------------------------------------------+
  */
 package com.buession.security.captcha.geetest.api.v3;
@@ -61,8 +61,6 @@ public final class GeetestV3Client extends AbstractGeetestClient {
 
 	private final static String VALIDATE_URL = "https://api.geetest.com/validate.php";
 
-	private final static Logger logger = LoggerFactory.getLogger(GeetestV3Client.class);
-
 	/**
 	 * 构造函数
 	 *
@@ -96,11 +94,8 @@ public final class GeetestV3Client extends AbstractGeetestClient {
 		}
 
 		GeetestV3RequestData requestV3Data = (GeetestV3RequestData) requestData;
-		MapBuilder<String, Object> parametersBuilder = MapBuilder.<String, Object>create(4)
-				.put("gt", appId)
-				.put("json_format", "1")
-				.put("digestmod", Algorithm.MD5.getName())
-				.put("sdk", getSdkName())
+		MapBuilder<String, Object> parametersBuilder = MapBuilder.<String, Object>create(4).put("gt", appId)
+				.put("json_format", "1").put("digestmod", Algorithm.MD5.getName()).put("sdk", getSdkName())
 				.putIfPresent("ip_address", requestV3Data.getIpAddress());
 
 		if(requestV3Data.getClientType() != null){
@@ -168,17 +163,19 @@ public final class GeetestV3Client extends AbstractGeetestClient {
 				logger.info("二次验证 response: {}", response);
 			}
 
-			GeetestV3ValidateResponse resp = parseObject(response.getBody(), GeetestV3ValidateResponse.class);
-			if("false".equals(resp.getSeccode())){
-				logger.error("二次验证失败: {}", resp);
-				throw new CaptchaValidateFailureException(null, null);
+			if(response.isSuccessful()){
+				GeetestV3ValidateResponse resp = parseObject(response.getBody(), GeetestV3ValidateResponse.class);
+				if(resp.getSeccode() == null || "false".equals(resp.getSeccode())){
+					logger.error("二次验证失败: {}", resp);
+					throw new CaptchaValidateFailureException(null, null);
+				}else{
+					return Status.SUCCESS;
+				}
 			}else{
-				return Status.SUCCESS;
+				logger.error("二次验证失败: HTTP Code {}", response.getStatusCode());
+				throw new CaptchaValidateFailureException(null, response.getStatusText());
 			}
-		}catch(RequestException e){
-			logger.error("二次验证失败: {}", e.getMessage());
-			throw new CaptchaException(e.getMessage());
-		}catch(IOException e){
+		}catch(RequestException | IOException e){
 			logger.error("二次验证失败: {}", e.getMessage());
 			throw new CaptchaException(e.getMessage());
 		}finally{
@@ -199,8 +196,7 @@ public final class GeetestV3Client extends AbstractGeetestClient {
 	 *
 	 * @return 检测结果
 	 */
-	private static boolean checkParam(final GeetestV3RequestData requestData)
-			throws RequiredParameterCaptchaException {
+	private static boolean checkParam(final GeetestV3RequestData requestData) throws RequiredParameterCaptchaException {
 		Assert.isBlank(requestData.getChallenge(), ()->new RequiredParameterCaptchaException("challenge"));
 		Assert.isBlank(requestData.getValidate(), ()->new RequiredParameterCaptchaException("validate"));
 		Assert.isBlank(requestData.getSeccode(), ()->new RequiredParameterCaptchaException("seccode"));

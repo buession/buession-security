@@ -21,7 +21,7 @@
  * +------------------------------------------------------------------------------------------------+
  * | License: http://www.apache.org/licenses/LICENSE-2.0.txt 										|
  * | Author: Yong.Teng <webmaster@buession.com> 													|
- * | Copyright @ 2013-2023 Buession.com Inc.														|
+ * | Copyright @ 2013-2026 Buession.com Inc.														|
  * +------------------------------------------------------------------------------------------------+
  */
 package com.buession.security.crypto;
@@ -100,7 +100,7 @@ public final class DiscuzCrypto extends AbstractCrypto {
 	public String encrypt(final Object object) {
 		Assert.isNull(object, "Mcrypt encrypt object could not be null");
 
-		Base64Crypto crypto = new Base64Crypto();
+		Base64Crypto crypto = new Base64Crypto(getCharset());
 		String s = ObjectUtils.toString(object);
 
 		String key = md5(md5(getRealSalt()));
@@ -119,7 +119,7 @@ public final class DiscuzCrypto extends AbstractCrypto {
 	public String decrypt(final CharSequence cs) {
 		Assert.isNull(cs, "Mcrypt decrypt object could not be null");
 
-		Base64Crypto crypto = new Base64Crypto();
+		Base64Crypto crypto = new Base64Crypto(getCharset());
 		String s = cs.toString();
 
 		String key = md5(md5(getRealSalt()));
@@ -141,12 +141,12 @@ public final class DiscuzCrypto extends AbstractCrypto {
 				16)) ? s2 : Constants.EMPTY_STRING;
 	}
 
-	private static String md5(final String str) {
-		MD5Crypto crypto = new MD5Crypto();
+	private String md5(final String str) {
+		MD5Crypto crypto = new MD5Crypto(getCharset());
 		return crypto.encrypt(Optional.ofNullable(str).orElse(Constants.EMPTY_STRING)).toLowerCase();
 	}
 
-	private static String getResultKey(final String str, final String key) {
+	private String getResultKey(final String str, final String key) {
 		if(key.length() <= 16){
 			return md5(key + StringUtils.substr(str, 0, 16) + StringUtils.substr(str, 16));
 		}else{
