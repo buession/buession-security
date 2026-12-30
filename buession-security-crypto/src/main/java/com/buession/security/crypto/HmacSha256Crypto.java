@@ -19,7 +19,7 @@
  * +-------------------------------------------------------------------------------------------------------+
  * | License: http://www.apache.org/licenses/LICENSE-2.0.txt 										       |
  * | Author: Yong.Teng <webmaster@buession.com> 													       |
- * | Copyright @ 2013-2023 Buession.com Inc.														       |
+ * | Copyright @ 2013-2026 Buession.com Inc.														       |
  * +-------------------------------------------------------------------------------------------------------+
  */
 package com.buession.security.crypto;
@@ -40,7 +40,7 @@ public final class HmacSha256Crypto extends AbstractHmacCrypto implements HmacCr
 	 * 构造函数
 	 */
 	public HmacSha256Crypto() {
-		super(Algorithm.HMAC_SHA256);
+		super(Algorithm.HMAC_SHA256, HmacAlgorithms.HMAC_SHA_256);
 	}
 
 	/**
@@ -50,7 +50,7 @@ public final class HmacSha256Crypto extends AbstractHmacCrypto implements HmacCr
 	 * 		加密密钥
 	 */
 	public HmacSha256Crypto(final String salt) {
-		super(Algorithm.HMAC_SHA256, salt);
+		super(Algorithm.HMAC_SHA256, HmacAlgorithms.HMAC_SHA_256, salt);
 	}
 
 	/**
@@ -60,7 +60,7 @@ public final class HmacSha256Crypto extends AbstractHmacCrypto implements HmacCr
 	 * 		字符编码
 	 */
 	public HmacSha256Crypto(final Charset charset) {
-		super(Algorithm.HMAC_SHA256, charset);
+		super(Algorithm.HMAC_SHA256, HmacAlgorithms.HMAC_SHA_256, charset);
 	}
 
 	/**
@@ -72,7 +72,7 @@ public final class HmacSha256Crypto extends AbstractHmacCrypto implements HmacCr
 	 * 		加密密钥
 	 */
 	public HmacSha256Crypto(final String characterEncoding, final String salt) {
-		super(Algorithm.HMAC_SHA256, characterEncoding, salt);
+		super(Algorithm.HMAC_SHA256, HmacAlgorithms.HMAC_SHA_256, characterEncoding, salt);
 	}
 
 	/**
@@ -84,12 +84,7 @@ public final class HmacSha256Crypto extends AbstractHmacCrypto implements HmacCr
 	 * 		加密密钥
 	 */
 	public HmacSha256Crypto(final Charset charset, final String salt) {
-		super(Algorithm.HMAC_SHA256, charset, salt);
-	}
-
-	@Override
-	protected HmacAlgorithms getHmacAlgorithms() {
-		return HmacAlgorithms.HMAC_SHA_256;
+		super(Algorithm.HMAC_SHA256, HmacAlgorithms.HMAC_SHA_256, charset, salt);
 	}
 
 }

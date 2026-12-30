@@ -19,7 +19,7 @@
  * +-------------------------------------------------------------------------------------------------------+
  * | License: http://www.apache.org/licenses/LICENSE-2.0.txt 										       |
  * | Author: Yong.Teng <webmaster@buession.com> 													       |
- * | Copyright @ 2013-2023 Buession.com Inc.														       |
+ * | Copyright @ 2013-2026 Buession.com Inc.														       |
  * +-------------------------------------------------------------------------------------------------------+
  */
 package com.buession.security.crypto;
@@ -39,14 +39,19 @@ import java.nio.charset.Charset;
  */
 public abstract class AbstractHmacCrypto extends AbstractCrypto {
 
+	private final HmacAlgorithms hmacAlgorithms;
+
 	/**
 	 * 构造函数
 	 *
 	 * @param algorithm
 	 * 		加密算法
+	 * @param hmacAlgorithms
+	 *        {@link org.apache.commons.codec.digest.HmacAlgorithms}
 	 */
-	public AbstractHmacCrypto(final Algorithm algorithm) {
+	public AbstractHmacCrypto(final Algorithm algorithm, final HmacAlgorithms hmacAlgorithms) {
 		super(algorithm);
+		this.hmacAlgorithms = hmacAlgorithms;
 	}
 
 	/**
@@ -54,11 +59,14 @@ public abstract class AbstractHmacCrypto extends AbstractCrypto {
 	 *
 	 * @param algorithm
 	 * 		请求算法的名称
+	 * @param hmacAlgorithms
+	 *        {@link org.apache.commons.codec.digest.HmacAlgorithms}
 	 * @param salt
 	 * 		加密密钥
 	 */
-	public AbstractHmacCrypto(final Algorithm algorithm, final String salt) {
+	public AbstractHmacCrypto(final Algorithm algorithm, final HmacAlgorithms hmacAlgorithms, final String salt) {
 		super(algorithm, salt);
+		this.hmacAlgorithms = hmacAlgorithms;
 	}
 
 	/**
@@ -66,11 +74,14 @@ public abstract class AbstractHmacCrypto extends AbstractCrypto {
 	 *
 	 * @param algorithm
 	 * 		请求算法的名称
+	 * @param hmacAlgorithms
+	 *        {@link org.apache.commons.codec.digest.HmacAlgorithms}
 	 * @param charset
 	 * 		字符编码
 	 */
-	public AbstractHmacCrypto(final Algorithm algorithm, final Charset charset) {
+	public AbstractHmacCrypto(final Algorithm algorithm, final HmacAlgorithms hmacAlgorithms, final Charset charset) {
 		super(algorithm, charset);
+		this.hmacAlgorithms = hmacAlgorithms;
 	}
 
 	/**
@@ -78,13 +89,17 @@ public abstract class AbstractHmacCrypto extends AbstractCrypto {
 	 *
 	 * @param algorithm
 	 * 		加密算法
+	 * @param hmacAlgorithms
+	 *        {@link org.apache.commons.codec.digest.HmacAlgorithms}
 	 * @param characterEncoding
 	 * 		字符编码
 	 * @param salt
 	 * 		加密密钥
 	 */
-	public AbstractHmacCrypto(final Algorithm algorithm, final String characterEncoding, final String salt) {
+	public AbstractHmacCrypto(final Algorithm algorithm, final HmacAlgorithms hmacAlgorithms,
+							  final String characterEncoding, final String salt) {
 		super(algorithm, characterEncoding, salt);
+		this.hmacAlgorithms = hmacAlgorithms;
 	}
 
 	/**
@@ -92,13 +107,17 @@ public abstract class AbstractHmacCrypto extends AbstractCrypto {
 	 *
 	 * @param algorithm
 	 * 		加密算法
+	 * @param hmacAlgorithms
+	 *        {@link org.apache.commons.codec.digest.HmacAlgorithms}
 	 * @param charset
 	 * 		字符编码
 	 * @param salt
 	 * 		加密密钥
 	 */
-	public AbstractHmacCrypto(final Algorithm algorithm, final Charset charset, final String salt) {
+	public AbstractHmacCrypto(final Algorithm algorithm, final HmacAlgorithms hmacAlgorithms, final Charset charset,
+							  final String salt) {
 		super(algorithm, charset, salt);
+		this.hmacAlgorithms = hmacAlgorithms;
 	}
 
 	@Override
@@ -106,10 +125,8 @@ public abstract class AbstractHmacCrypto extends AbstractCrypto {
 		Assert.isNull(object, "Mcrypt encrypt object could not be null");
 		Assert.isNull(getAlgorithm(), "Algo could not be null");
 
-		HmacUtils hmacUtils = new HmacUtils(getHmacAlgorithms(), getRealSalt().getBytes(getCharset()));
+		HmacUtils hmacUtils = new HmacUtils(hmacAlgorithms, getRealSalt().getBytes(getCharset()));
 		return hmacUtils.hmacHex(ObjectUtils.toBytes(object, getCharset()));
 	}
-
-	protected abstract HmacAlgorithms getHmacAlgorithms();
 
 }

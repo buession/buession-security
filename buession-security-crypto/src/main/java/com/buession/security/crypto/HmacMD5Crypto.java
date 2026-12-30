@@ -19,7 +19,7 @@
  * +-------------------------------------------------------------------------------------------------------+
  * | License: http://www.apache.org/licenses/LICENSE-2.0.txt 										       |
  * | Author: Yong.Teng <webmaster@buession.com> 													       |
- * | Copyright @ 2013-2023 Buession.com Inc.														       |
+ * | Copyright @ 2013-2026 Buession.com Inc.														       |
  * +-------------------------------------------------------------------------------------------------------+
  */
 package com.buession.security.crypto;
@@ -40,7 +40,7 @@ public final class HmacMD5Crypto extends AbstractHmacCrypto implements HmacCrypt
 	 * 构造函数
 	 */
 	public HmacMD5Crypto() {
-		super(Algorithm.HMAC_MD5);
+		super(Algorithm.HMAC_MD5, HmacAlgorithms.HMAC_MD5);
 	}
 
 	/**
@@ -50,7 +50,7 @@ public final class HmacMD5Crypto extends AbstractHmacCrypto implements HmacCrypt
 	 * 		加密密钥
 	 */
 	public HmacMD5Crypto(final String salt) {
-		super(Algorithm.HMAC_MD5, salt);
+		super(Algorithm.HMAC_MD5, HmacAlgorithms.HMAC_MD5, salt);
 	}
 
 	/**
@@ -60,7 +60,7 @@ public final class HmacMD5Crypto extends AbstractHmacCrypto implements HmacCrypt
 	 * 		字符编码
 	 */
 	public HmacMD5Crypto(final Charset charset) {
-		super(Algorithm.HMAC_MD5, charset);
+		super(Algorithm.HMAC_MD5, HmacAlgorithms.HMAC_MD5, charset);
 	}
 
 	/**
@@ -72,7 +72,7 @@ public final class HmacMD5Crypto extends AbstractHmacCrypto implements HmacCrypt
 	 * 		加密密钥
 	 */
 	public HmacMD5Crypto(final String characterEncoding, final String salt) {
-		super(Algorithm.HMAC_MD5, characterEncoding, salt);
+		super(Algorithm.HMAC_MD5, HmacAlgorithms.HMAC_MD5, characterEncoding, salt);
 	}
 
 	/**
@@ -84,12 +84,7 @@ public final class HmacMD5Crypto extends AbstractHmacCrypto implements HmacCrypt
 	 * 		加密密钥
 	 */
 	public HmacMD5Crypto(final Charset charset, final String salt) {
-		super(Algorithm.HMAC_MD5, charset, salt);
-	}
-
-	@Override
-	protected HmacAlgorithms getHmacAlgorithms() {
-		return HmacAlgorithms.HMAC_MD5;
+		super(Algorithm.HMAC_MD5, HmacAlgorithms.HMAC_MD5, charset, salt);
 	}
 
 }
