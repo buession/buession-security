@@ -2,6 +2,33 @@
 ===========================
 
 
+## [6.0.0](https://github.com/buession/buession-security/releases/tag/v6.0.0) (2027-01-xx)
+
+### 🔨依赖升级
+
+- [依赖库版本升级和安全漏洞修复](https://github.com/buession/buession-parent/releases/tag/v6.0.0)
+- [buji-pac4j](https://github.com/bujiio/buji-pac4j) 版本升级至 9.1.2
+
+
+### 🐞 Bug 修复
+
+- 修复 DESCrypto algorithm 设置为了 Algorithm.AES 的 BUG
+- 修复 Sm3Crypto salt 为 null 时，空指针异常
+- 修复 Reactive HSTS maxAge 单位错误 BUG
+- 修复 ProfileUtils.toMap avatar 字段赋值错误
+- 修复 ViewSupport.isNotAuthenticated() 错误判断
+- 修复密码生成器实现中，若生成器作为单例，多线程并发会互相覆盖 Crypto 的 salt 的 BUG
+
+
+### ⏪ 优化
+
+- 优化极验行为验证码 V3 二次验证判断严谨性
+- 优化 AbstractSessionDAO 中 memorySessionDao 为非静态共享实例
+- 优化 DiscuzCrypto 中 new Base64Crypto() 和 new MD5Crypto() 使用透传 charset
+
+---
+
+
 ## [5.0.2](https://github.com/buession/buession-security/releases/tag/v5.0.2) (2026-12-29)
 
 ### 🔨依赖升级
