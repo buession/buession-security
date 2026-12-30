@@ -10,6 +10,11 @@
 - [buji-pac4j](https://github.com/bujiio/buji-pac4j) 版本升级至 9.1.2
 
 
+### 🔔 变化
+
+- Jackson 使用 3.x API
+
+
 ### 🐞 Bug 修复
 
 - 修复 DESCrypto algorithm 设置为了 Algorithm.AES 的 BUG

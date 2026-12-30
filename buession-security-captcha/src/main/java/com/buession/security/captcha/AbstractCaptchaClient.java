@@ -19,7 +19,7 @@
  * +-------------------------------------------------------------------------------------------------------+
  * | License: http://www.apache.org/licenses/LICENSE-2.0.txt 										       |
  * | Author: Yong.Teng <webmaster@buession.com> 													       |
- * | Copyright @ 2013-2023 Buession.com Inc.														       |
+ * | Copyright @ 2013-2026 Buession.com Inc.														       |
  * +-------------------------------------------------------------------------------------------------------+
  */
 package com.buession.security.captcha;
@@ -27,9 +27,10 @@ package com.buession.security.captcha;
 import com.buession.core.utils.VersionUtils;
 import com.buession.httpclient.HttpClient;
 import com.buession.httpclient.core.Header;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.DeserializationFeature;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.DeserializationFeature;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -46,6 +47,10 @@ public abstract class AbstractCaptchaClient implements CaptchaClient {
 
 	protected final static String USER_AGENT = "Buession Captcha Client For Java/" + CLIENT_VERSION;
 
+	private final static ObjectMapper objectMapper = JsonMapper.builder()
+			.disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES)
+			.build();
+
 	/**
 	 * 前端 JavaScript 库地址
 	 */
@@ -57,24 +62,24 @@ public abstract class AbstractCaptchaClient implements CaptchaClient {
 	private HttpClient httpClient;
 
 	@Override
-	public String[] getJavaScript(){
+	public String[] getJavaScript() {
 		return javascript;
 	}
 
 	@Override
-	public void setJavaScript(String[] url){
+	public void setJavaScript(String[] url) {
 		this.javascript = url;
 	}
 
-	public HttpClient getHttpClient(){
+	public HttpClient getHttpClient() {
 		return httpClient;
 	}
 
-	public void setHttpClient(HttpClient httpClient){
+	public void setHttpClient(HttpClient httpClient) {
 		this.httpClient = httpClient;
 	}
 
-	protected List<Header> getHeaders(){
+	protected List<Header> getHeaders() {
 		final List<Header> headers = new ArrayList<>();
 
 		headers.add(new Header("User-Agent", USER_AGENT));
@@ -84,11 +89,7 @@ public abstract class AbstractCaptchaClient implements CaptchaClient {
 		return headers;
 	}
 
-	protected static <T> T parseObject(final String str, final Class<T> clazz) throws JsonProcessingException{
-		ObjectMapper objectMapper = new ObjectMapper();
-
-		objectMapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
-
+	protected static <T> T parseObject(final String str, final Class<T> clazz) throws JacksonException {
 		return objectMapper.readValue(str, clazz);
 	}
 
