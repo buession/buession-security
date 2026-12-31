@@ -19,66 +19,34 @@
  * +-------------------------------------------------------------------------------------------------------+
  * | License: http://www.apache.org/licenses/LICENSE-2.0.txt 										       |
  * | Author: Yong.Teng <webmaster@buession.com> 													       |
- * | Copyright @ 2013-2024 Buession.com Inc.														       |
+ * | Copyright @ 2013-2026 Buession.com Inc.														       |
  * +-------------------------------------------------------------------------------------------------------+
  */
-package com.buession.security.web.xss.encoder;
+package com.buession.security.web.xss.json;
 
-import com.buession.core.utils.Assert;
-import com.buession.security.web.xss.Options;
+import com.buession.security.web.xss.annotation.XssFilter;
+import tools.jackson.databind.cfg.MapperConfig;
+import tools.jackson.databind.introspect.Annotated;
+import tools.jackson.databind.introspect.JacksonAnnotationIntrospector;
 
 /**
+ *
+ *
  * @author Yong.Teng
- * @since 2.2.0
+ * @since 6.0.0
  */
-public abstract class AbstractEncoder<T> implements Encoder<T> {
+@Deprecated
+public class JacksonXssAnnotationIntrospector extends JacksonAnnotationIntrospector {
 
-	/**
-	 * XSS 处理选项
-	 */
-	private Options options = Options.Builder.getInstance().build();
+	@Override
+	public Object findDeserializer(MapperConfig<?> config, Annotated annotated) {
+		XssFilter xssFilter = _findAnnotation(annotated, XssFilter.class);
+		if(xssFilter != null && xssFilter.enabled()
+				&& String.class.equals(annotated.getType().getRawClass())){
+			return new JacksonXssStringDeserializer(xssFilter.policy());
+		}
 
-	/**
-	 * 构造函数
-	 */
-	public AbstractEncoder() {
-
-	}
-
-	/**
-	 * 构造函数
-	 *
-	 * @param options
-	 *        {@link Options}
-	 *
-	 * @since 2.3.3
-	 */
-	public AbstractEncoder(final Options options) {
-		setOptions(options);
-	}
-
-	/**
-	 * 返回 XSS 处理选项
-	 *
-	 * @return XSS 处理选项
-	 *
-	 * @since 2.3.3
-	 */
-	public Options getOptions() {
-		return options;
-	}
-
-	/**
-	 * 设置 XSS 处理选项
-	 *
-	 * @param options
-	 * 		XSS 处理选项
-	 *
-	 * @since 2.3.3
-	 */
-	public void setOptions(Options options) {
-		Assert.isNull(options, "Options cloud not be null");
-		this.options = options;
+		return super.findDeserializer(config, annotated);
 	}
 
 }

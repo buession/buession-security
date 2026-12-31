@@ -19,13 +19,12 @@
  * +-------------------------------------------------------------------------------------------------------+
  * | License: http://www.apache.org/licenses/LICENSE-2.0.txt 										       |
  * | Author: Yong.Teng <webmaster@buession.com> 													       |
- * | Copyright @ 2013-2024 Buession.com Inc.														       |
+ * | Copyright @ 2013-2026 Buession.com Inc.														       |
  * +-------------------------------------------------------------------------------------------------------+
  */
 package com.buession.security.web.xss.factory;
 
 import com.buession.core.validator.Validate;
-import com.buession.security.web.xss.Options;
 import org.owasp.validator.html.AntiSamy;
 import org.owasp.validator.html.CleanResults;
 import org.owasp.validator.html.Policy;
@@ -42,26 +41,62 @@ import org.slf4j.LoggerFactory;
  */
 public class CleanXssFactory extends AbstractXssFactory {
 
+	/**
+	 * 策略配置文件
+	 */
+	private String policyConfigLocation;
+
 	private AntiSamy antiSamy;
 
 	private final static Logger logger = LoggerFactory.getLogger(CleanXssFactory.class);
 
 	/**
 	 * 构造函数
-	 *
-	 * @param options
-	 * 		XSS 处理选项
 	 */
-	public CleanXssFactory(Options options) {
-		super(options);
+	public CleanXssFactory() {
+		super();
 		try{
-			antiSamy = options.getClean() == null ||
-					Validate.isEmpty(options.getClean().getPolicyConfigLocation()) ? new AntiSamy() :
-					new AntiSamy(Policy.getInstance(options.getClean().getPolicyConfigLocation()));
+			antiSamy = new AntiSamy(Policy.getInstance());
 		}catch(PolicyException e){
 			antiSamy = new AntiSamy();
 		}
 	}
+
+	/**
+	 * 构造函数
+	 *
+	 * @param policyConfigLocation
+	 * 		策略配置文件
+	 */
+	public CleanXssFactory(String policyConfigLocation) {
+		super();
+		try{
+			antiSamy = Validate.isEmpty(policyConfigLocation) ? new AntiSamy() : new AntiSamy(
+					Policy.getInstance(policyConfigLocation));
+		}catch(PolicyException e){
+			antiSamy = new AntiSamy();
+		}
+	}
+
+	/**
+	 * 返回策略配置文件
+	 *
+	 * @return 策略配置文件
+	 */
+	public String getPolicyConfigLocation() {
+		return policyConfigLocation;
+	}
+
+	/**
+	 * 设置策略配置文件
+	 *
+	 * @param policyConfigLocation
+	 * 		策略配置文件
+	 */
+	public void setPolicyConfigLocation(String policyConfigLocation) {
+		this.policyConfigLocation = policyConfigLocation;
+	}
+
 
 	@Override
 	public String handle(String str) {

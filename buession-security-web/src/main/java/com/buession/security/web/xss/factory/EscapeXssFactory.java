@@ -19,12 +19,11 @@
  * +-------------------------------------------------------------------------------------------------------+
  * | License: http://www.apache.org/licenses/LICENSE-2.0.txt 										       |
  * | Author: Yong.Teng <webmaster@buession.com> 													       |
- * | Copyright @ 2013-2024 Buession.com Inc.														       |
+ * | Copyright @ 2013-2026 Buession.com Inc.														       |
  * +-------------------------------------------------------------------------------------------------------+
  */
 package com.buession.security.web.xss.factory;
 
-import com.buession.security.web.xss.Options;
 import org.apache.commons.text.StringEscapeUtils;
 
 /**
@@ -37,12 +36,9 @@ public class EscapeXssFactory extends AbstractXssFactory {
 
 	/**
 	 * 构造函数
-	 *
-	 * @param options
-	 * 		XSS 处理选项
 	 */
-	public EscapeXssFactory(Options options) {
-		super(options);
+	public EscapeXssFactory() {
+		super();
 	}
 
 	@Override

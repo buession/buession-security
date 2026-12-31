@@ -82,11 +82,6 @@
 			<optional>true</optional>
 		</dependency>
 
-		<dependency>
-			<groupId>org.apache.commons</groupId>
-			<artifactId>commons-text</artifactId>
-		</dependency>
-
 		<!-- pac4j start -->
 		<dependency>
 			<groupId>org.pac4j</groupId>
@@ -96,10 +91,16 @@
 			<groupId>org.pac4j</groupId>
 			<artifactId>pac4j-http</artifactId>
 			<scope>provided</scope>
+			<exclusions>
+				<exclusion>
+					<groupId>com.nimbusds</groupId>
+					<artifactId>nimbus-jose-jwt</artifactId>
+				</exclusion>
+			</exclusions>
 		</dependency>
 		<dependency>
 			<groupId>org.pac4j</groupId>
-			<artifactId>pac4j-javaee</artifactId>
+			<artifactId>pac4j-jakartaee</artifactId>
 			<version>${pac4j.version}</version>
 			<scope>provided</scope>
 		</dependency>
@@ -108,12 +109,13 @@
 		<dependency>
 			<groupId>io.buji</groupId>
 			<artifactId>buji-pac4j</artifactId>
-			<version>9.1.2</version>
+			<version>10.0.1</version>
 			<exclusions>
 				<exclusion>
 					<groupId>org.apache.shiro</groupId>
 					<artifactId>*</artifactId>
 				</exclusion>
+				<!--
 				<exclusion>
 					<groupId>com.google.code.findbugs</groupId>
 					<artifactId>findbugs-annotations</artifactId>
@@ -122,6 +124,7 @@
 					<groupId>org.projectlombok</groupId>
 					<artifactId>lombok</artifactId>
 				</exclusion>
+				-->
 			</exclusions>
 		</dependency>
 
@@ -133,6 +136,10 @@
 		<dependency>
 			<groupId>com.fasterxml.jackson.core</groupId>
 			<artifactId>jackson-databind</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>com.fasterxml.jackson.datatype</groupId>
+			<artifactId>jackson-datatype-jsr310</artifactId>
 		</dependency>
 
 		<dependency>

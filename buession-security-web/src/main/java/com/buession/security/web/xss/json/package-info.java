@@ -19,18 +19,13 @@
  * +-------------------------------------------------------------------------------------------------------+
  * | License: http://www.apache.org/licenses/LICENSE-2.0.txt 										       |
  * | Author: Yong.Teng <webmaster@buession.com> 													       |
- * | Copyright @ 2013-2023 Buession.com Inc.														       |
+ * | Copyright @ 2013-2026 Buession.com Inc.														       |
  * +-------------------------------------------------------------------------------------------------------+
  */
-package com.buession.security.web.xss.encoder;
-
 /**
+ *
+ *
  * @author Yong.Teng
- * @since 2.2.0
+ * @since 6.0.0
  */
-@FunctionalInterface
-public interface Encoder<T> {
-
-	T runtime();
-
-}
+package com.buession.security.web.xss.json;

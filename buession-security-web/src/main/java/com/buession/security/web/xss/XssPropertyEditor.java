@@ -19,49 +19,44 @@
  * +-------------------------------------------------------------------------------------------------------+
  * | License: http://www.apache.org/licenses/LICENSE-2.0.txt 										       |
  * | Author: Yong.Teng <webmaster@buession.com> 													       |
- * | Copyright @ 2013-2023 Buession.com Inc.														       |
+ * | Copyright @ 2013-2026 Buession.com Inc.														       |
  * +-------------------------------------------------------------------------------------------------------+
  */
-package com.buession.security.web.xss.servlet;
+package com.buession.security.web.xss;
 
-import com.buession.security.web.xss.encoder.Jackson2Encoder;
-import com.fasterxml.jackson.databind.module.SimpleModule;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.context.annotation.Configuration;
-import org.springframework.http.converter.HttpMessageConverter;
-import org.springframework.http.converter.json.MappingJackson2HttpMessageConverter;
-import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
+import com.buession.core.validator.Validate;
+import com.buession.security.web.xss.factory.CleanXssFactory;
+import com.buession.security.web.xss.factory.EscapeXssFactory;
+import com.buession.security.web.xss.factory.XssFactory;
 
-import java.util.List;
+import java.beans.PropertyEditorSupport;
 
 /**
+ *
+ *
  * @author Yong.Teng
- * @since 2.2.0
+ * @since 6.0.0
  */
-@Configuration(proxyBeanMethods = false)
-public class WebMvcXssConfigurer implements WebMvcConfigurer {
+public class XssPropertyEditor extends PropertyEditorSupport {
 
-	private final static Logger logger = LoggerFactory.getLogger(WebMvcXssConfigurer.class);
+	private final Policy policy;
 
-	@Override
-	public void extendMessageConverters(List<HttpMessageConverter<?>> converters){
-		for(HttpMessageConverter<?> converter : converters){
-			if(converter instanceof MappingJackson2HttpMessageConverter){
-				mappingJackson2HttpMessageConverter((MappingJackson2HttpMessageConverter) converter);
-			}
-		}
+	public XssPropertyEditor(final Policy policy) {
+		this.policy = policy;
 	}
 
-	private void mappingJackson2HttpMessageConverter(
-			final MappingJackson2HttpMessageConverter mappingJackson2HttpMessageConverter){
-		try{
-			SimpleModule module = new SimpleModule();
-			module.addDeserializer(String.class, new Jackson2Encoder().runtime());
-
-			mappingJackson2HttpMessageConverter.getObjectMapper().registerModule(module);
-		}catch(Exception e){
-			logger.error(e.getMessage());
+	@Override
+	public void setAsText(String text) throws IllegalArgumentException {
+		if(Validate.isEmpty(text)){
+			setValue(text);
+		}else{
+			if(Policy.ESCAPE == policy){
+				XssFactory xssFactory = new EscapeXssFactory();
+				setValue(xssFactory.handle(text));
+			}else if(Policy.CLEAN == policy){
+				XssFactory xssFactory = new CleanXssFactory();
+				setValue(xssFactory.handle(text));
+			}
 		}
 	}
 

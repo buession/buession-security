@@ -19,56 +19,56 @@
  * +-------------------------------------------------------------------------------------------------------+
  * | License: http://www.apache.org/licenses/LICENSE-2.0.txt 										       |
  * | Author: Yong.Teng <webmaster@buession.com> 													       |
- * | Copyright @ 2013-2024 Buession.com Inc.														       |
+ * | Copyright @ 2013-2026 Buession.com Inc.														       |
  * +-------------------------------------------------------------------------------------------------------+
  */
-package com.buession.security.web.xss.reactive;
+package com.buession.security.web.xss.json;
 
 import com.buession.core.validator.Validate;
-import com.buession.security.web.xss.Options;
+import com.buession.security.web.xss.Policy;
 import com.buession.security.web.xss.factory.CleanXssFactory;
 import com.buession.security.web.xss.factory.EscapeXssFactory;
 import com.buession.security.web.xss.factory.XssFactory;
-import org.springframework.http.server.reactive.ServerHttpRequest;
-import org.springframework.http.server.reactive.ServerHttpRequestDecorator;
-import org.springframework.util.LinkedMultiValueMap;
-import org.springframework.util.MultiValueMap;
+import com.fasterxml.jackson.core.JacksonException;
+import com.fasterxml.jackson.core.JsonParser;
+import com.fasterxml.jackson.databind.DeserializationContext;
+import com.fasterxml.jackson.databind.JsonDeserializer;
+import com.fasterxml.jackson.databind.annotation.JacksonStdImpl;
 
-import java.util.List;
-import java.util.stream.Collectors;
+import java.io.IOException;
 
 /**
+ *
+ *
  * @author Yong.Teng
- * @since 2.3.3
+ * @since 6.0.0
  */
-public class XssServerHttpRequestDecorator extends ServerHttpRequestDecorator {
+@Deprecated
+@JacksonStdImpl
+public class Jackson2XssStringDeserializer extends JsonDeserializer<String> {
 
-	private final XssFactory xssFactory;
+	private final Policy policy;
 
-	public XssServerHttpRequestDecorator(ServerHttpRequest delegate, Options options) {
-		super(delegate);
-		xssFactory = options.getPolicy() == Options.Policy.ESCAPE ? new EscapeXssFactory(options) : new CleanXssFactory(
-				options);
+	public Jackson2XssStringDeserializer(Policy policy) {
+		this.policy = policy;
 	}
 
 	@Override
-	public MultiValueMap<String, String> getQueryParams() {
-		MultiValueMap<String, String> queryParams = super.getQueryParams();
-
-		if(Validate.isNotEmpty(queryParams)){
-			MultiValueMap<String, String> newQueryParams = new LinkedMultiValueMap<>(queryParams.size());
-
-			queryParams.forEach((name, value)->newQueryParams.put(name, handle(value)));
-
-			return newQueryParams;
+	public String deserialize(JsonParser parser, DeserializationContext context) throws IOException, JacksonException {
+		String text = parser.getValueAsString();
+		if(Validate.isEmpty(text)){
+			return text;
+		}else{
+			if(Policy.ESCAPE == policy){
+				XssFactory xssFactory = new EscapeXssFactory();
+				return xssFactory.handle(text);
+			}else if(Policy.CLEAN == policy){
+				XssFactory xssFactory = new CleanXssFactory();
+				return xssFactory.handle(text);
+			}else{
+				return text;
+			}
 		}
-
-		return queryParams;
-	}
-
-	private List<String> handle(final List<String> source) {
-		return source.stream().map((value)->Validate.isBlank(value) ? value : xssFactory.handle(value)).collect(
-				Collectors.toList());
 	}
 
 }

@@ -22,63 +22,22 @@
  * | Copyright @ 2013-2026 Buession.com Inc.														       |
  * +-------------------------------------------------------------------------------------------------------+
  */
-package com.buession.security.web.xss.encoder;
-
-import com.buession.security.web.xss.Options;
-import com.buession.security.web.xss.factory.CleanXssFactory;
-import com.buession.security.web.xss.factory.EscapeXssFactory;
-import com.buession.security.web.xss.factory.XssFactory;
-import com.fasterxml.jackson.core.JacksonException;
-import com.fasterxml.jackson.core.JsonParser;
-import com.fasterxml.jackson.databind.DeserializationContext;
-import com.fasterxml.jackson.databind.JsonDeserializer;
-
-import java.io.IOException;
+package com.buession.security.web.xss;
 
 /**
+ * 策略
+ *
  * @author Yong.Teng
- * @since 2.2.0
+ * @since 6.0.0
  */
-public class Jackson2Encoder extends AbstractEncoder<JsonDeserializer<String>> {
+public enum Policy {
+	/**
+	 * HTML 转义
+	 */
+	ESCAPE,
 
 	/**
-	 * 构造函数
+	 * HTML 清理
 	 */
-	public Jackson2Encoder() {
-		super();
-	}
-
-	/**
-	 * 构造函数
-	 *
-	 * @param options
-	 *        {@link Options}
-	 *
-	 * @since 2.3.3
-	 */
-	public Jackson2Encoder(final Options options) {
-		super(options);
-	}
-
-	@Override
-	public JsonDeserializer<String> runtime() {
-		final XssFactory xssFactory = getOptions().getPolicy() == Options.Policy.ESCAPE ?
-				new EscapeXssFactory(getOptions()) : new CleanXssFactory(getOptions());
-
-		return new JsonDeserializer<>() {
-
-			@Override
-			public Class<String> handledType() {
-				return String.class;
-			}
-
-			@Override
-			public String deserialize(JsonParser parser, DeserializationContext cxt)
-					throws IOException, JacksonException {
-				return xssFactory.handle(parser.getValueAsString());
-			}
-
-		};
-	}
-
+	CLEAN
 }
